@@ -4,9 +4,9 @@ import trimesh
 import shutil
 from pathlib import Path
 
-uid = "e0fad92bca3c4e1f84ab88d297b352a4"
+uid = "9a3e28a3fcad4033889da82ed913650f"
 
-print("Downloading MechanicalDetail01...")
+print("Downloading Flying Circus...")
 
 objects = objaverse.load_objects(
     uids=[uid],
@@ -25,7 +25,7 @@ faces = len(mesh.faces)
 vertices = len(mesh.vertices)
 
 print("\nMODEL ANALYSIS")
-print("Name: MechanicalDetail01 PBR Material")
+print("Name: Assignment - The Flying Circus")
 print("Vertices:", vertices)
 print("Triangle faces:", faces)
 
