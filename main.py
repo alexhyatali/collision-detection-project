@@ -4,12 +4,10 @@ import trimesh
 import shutil
 from pathlib import Path
 
-# Our first Objaverse model
-uid = "8476c4170df24cf5bbe6967222d1a42d"
+uid = "9382585b9e5c47999f83ed9658f82dcb"
 
-print("Downloading first 3D model...")
+print("Downloading Gee Bee...")
 
-# Download only one model
 objects = objaverse.load_objects(
     uids=[uid],
     download_processes=1
@@ -18,44 +16,28 @@ objects = objaverse.load_objects(
 model_path = objects.get(uid)
 
 if not model_path:
-    raise RuntimeError("Model download failed.")
+    raise RuntimeError("Download failed.")
 
-# Retrieve metadata for this model only
-metadata = objaverse.load_annotations(uids=[uid])[uid]
-
-print("\nMODEL INFORMATION")
-print("-----------------")
-print("Name:", metadata["name"])
-print("License:", metadata["license"])
-print("Published face count:", metadata["faceCount"])
-
-# Load the downloaded GLB model
+# Load and inspect the actual model
 mesh = trimesh.load(model_path, force="mesh")
 
-# Measure actual geometry
-face_count = len(mesh.faces)
-vertex_count = len(mesh.vertices)
+faces = len(mesh.faces)
+vertices = len(mesh.vertices)
 
-print("\nACTUAL GEOMETRY")
-print("-----------------")
-print("Vertices:", vertex_count)
-print("Triangle faces:", face_count)
+print("\nMODEL ANALYSIS")
+print("----------------")
+print("Model: Gee Bee")
+print("Vertices:", vertices)
+print("Triangle faces:", faces)
 
-# Classify using our research thresholds
-if face_count <= 5000:
-    category = "Low-poly"
-elif face_count <= 25000:
-    category = "Medium-poly"
+if 5001 <= faces <= 25000:
+    print("Category: Medium-poly")
+    destination = Path("data/medium_poly") / f"{uid}.glb"
 else:
-    category = "High-poly"
+    print("Outside our medium-poly range.")
+    raise ValueError("Unexpected face count.")
 
-print("Category:", category)
-
-# Save the model in the appropriate dataset folder
-folder = Path("data") / category.lower().replace("-", "_")
-folder.mkdir(parents=True, exist_ok=True)
-
-destination = folder / f"{uid}.glb"
+destination.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(model_path, destination)
 
 print("\nSaved to:", destination)
