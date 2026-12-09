@@ -4,9 +4,9 @@ import trimesh
 import shutil
 from pathlib import Path
 
-uid = "76c69108ab894ea3a344b209c8f95db6"
+uid = "935ec26dae3c4e848ab57640710b99dd"
 
-print("Downloading 5 Props Assignment...")
+print("Downloading Aerobatic Airplane...")
 
 objects = objaverse.load_objects(
     uids=[uid],
@@ -25,16 +25,16 @@ faces = len(mesh.faces)
 vertices = len(mesh.vertices)
 
 print("\nMODEL ANALYSIS")
-print("Name: 5 Props Assignment")
+print("Name: Aerobatic Airplane")
 print("Vertices:", vertices)
 print("Triangle faces:", faces)
 
-if not 100 <= faces <= 5000:
-    raise ValueError("Outside low-poly range.")
+if not 25001 <= faces <= 100000:
+    raise ValueError("Outside high-poly range.")
 
-destination = Path("data/low_poly") / f"{uid}.glb"
+destination = Path("data/high_poly") / f"{uid}.glb"
 destination.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(model_path, destination)
 
-print("Category: Low-poly")
+print("Category: High-poly")
 print("Saved to:", destination)
