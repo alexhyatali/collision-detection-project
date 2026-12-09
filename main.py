@@ -1,40 +1,51 @@
 
-import objaverse
 import trimesh
-import shutil
+import csv
 from pathlib import Path
 
-uid = "3f90a4ebbc3c4b0397de76dcb09c96a0"
+categories = {
+    "low_poly": (100, 5000),
+    "medium_poly": (5001, 25000),
+    "high_poly": (25001, 100000)
+}
 
-print("Downloading final model: Plane...")
+rows = []
 
-objects = objaverse.load_objects(
-    uids=[uid],
-    download_processes=1
-)
+for category, limits in categories.items():
+    folder = Path("data") / category
 
-model_path = objects.get(uid)
+    for file in folder.glob("*.glb"):
+        mesh = trimesh.load(file, force="mesh")
 
-if not model_path:
-    print("Download failed. Model not counted.")
-    raise SystemExit
+        faces = len(mesh.faces)
+        vertices = len(mesh.vertices)
 
-mesh = trimesh.load(model_path, force="mesh")
+        rows.append({
+            "model": file.stem,
+            "category": category,
+            "vertices": vertices,
+            "triangle_faces": faces,
+            "file": str(file),
+            "within_range": limits[0] <= faces <= limits[1]
+        })
 
-faces = len(mesh.faces)
-vertices = len(mesh.vertices)
+output = Path("data/dataset_inventory.csv")
 
-print("\nMODEL ANALYSIS")
-print("Name: Plane")
-print("Vertices:", vertices)
-print("Triangle faces:", faces)
+with output.open("w", newline="") as csvfile:
+    writer = csv.DictWriter(
+        csvfile,
+        fieldnames=rows[0].keys()
+    )
+    writer.writeheader()
+    writer.writerows(rows)
 
-if not 25001 <= faces <= 100000:
-    raise ValueError("Outside high-poly range.")
+print("\nDATASET INVENTORY")
+print("-----------------")
 
-destination = Path("data/high_poly") / f"{uid}.glb"
-destination.parent.mkdir(parents=True, exist_ok=True)
-shutil.copy2(model_path, destination)
+for category in categories:
+    count = sum(r["category"] == category for r in rows)
+    print(category, ":", count, "models")
 
-print("Category: High-poly")
-print("Saved to:", destination)
+print("\nTotal models:", len(rows))
+print("All models within range:", all(r["within_range"] for r in rows))
+print("Inventory saved to:", output)
