@@ -4,9 +4,9 @@ import trimesh
 import shutil
 from pathlib import Path
 
-uid = "aa1cd41249774e5e8105f5b74b0e0769"
+uid = "6be9de75c7724f28b68d43871e37d6e5"
 
-print("Downloading Campervan...")
+print("Downloading Bus model...")
 
 objects = objaverse.load_objects(
     uids=[uid],
@@ -25,12 +25,12 @@ faces = len(mesh.faces)
 vertices = len(mesh.vertices)
 
 print("\nMODEL ANALYSIS")
-print("Name: Campervan")
+print("Name: VEHICLE - Bus LowPoly")
 print("Vertices:", vertices)
 print("Triangle faces:", faces)
 
 if not 5001 <= faces <= 25000:
-    raise ValueError("Model is outside medium-poly range.")
+    raise ValueError("Outside medium-poly range.")
 
 destination = Path("data/medium_poly") / f"{uid}.glb"
 destination.parent.mkdir(parents=True, exist_ok=True)
