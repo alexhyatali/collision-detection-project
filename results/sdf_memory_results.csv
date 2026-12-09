@@ -1,0 +1,16 @@
+model,category,faces,memory_before_mb,memory_after_mb,memory_increase_mb,watertight
+low_poly_1.ply,low_poly,1280,171.4140625,177.3046875,5.890625,True
+low_poly_2.ply,low_poly,1280,177.3046875,179.6953125,2.390625,True
+low_poly_3.ply,low_poly,1280,179.6953125,179.6953125,0.0,True
+low_poly_4.ply,low_poly,1280,179.69921875,179.69921875,0.0,True
+low_poly_5.ply,low_poly,1280,179.69921875,183.15234375,3.453125,True
+medium_poly_1.ply,medium_poly,5120,183.15625,179.70703125,0.0,True
+medium_poly_2.ply,medium_poly,5120,179.70703125,179.7109375,0.00390625,True
+medium_poly_3.ply,medium_poly,5120,179.7109375,179.7109375,0.0,True
+medium_poly_4.ply,medium_poly,5120,179.7109375,179.7109375,0.0,True
+medium_poly_5.ply,medium_poly,5120,179.7109375,183.2578125,3.546875,True
+high_poly_1.ply,high_poly,81920,184.2734375,198.0234375,13.75,True
+high_poly_2.ply,high_poly,81920,184.2734375,191.5859375,7.3125,True
+high_poly_3.ply,high_poly,81920,184.2734375,191.58984375,7.31640625,True
+high_poly_4.ply,high_poly,81920,184.27734375,191.58984375,7.3125,True
+high_poly_5.ply,high_poly,81920,184.27734375,191.59375,7.31640625,True

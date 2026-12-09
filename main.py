@@ -1,72 +1,38 @@
 
 import trimesh
-import csv
-from pathlib import Path
+import numpy as np
 
-from src.collision_tests import run_collision_experiment
+path = (
+    "data/high_poly/"
+    "935ec26dae3c4e848ab57640710b99dd.glb"
+)
 
-categories = ["low_poly", "medium_poly", "high_poly"]
+mesh = trimesh.load(path, force="mesh")
 
-all_results = []
+components = mesh.split(only_watertight=False)
 
-for category in categories:
+watertight = sum(c.is_watertight for c in components)
+non_watertight = len(components) - watertight
 
-    folder = Path("data") / category
-    model_files = sorted(folder.glob("*.glb"))
+face_counts = [len(c.faces) for c in components]
 
-    for model_path in model_files:
+print("COMPONENT SUMMARY")
+print("-----------------")
+print("Total components:", len(components))
+print("Watertight components:", watertight)
+print("Non-watertight components:", non_watertight)
+print("Largest component faces:", max(face_counts))
+print("Smallest component faces:", min(face_counts))
+print("Total faces:", sum(face_counts))
 
-        print("\nTesting:", model_path.name)
+print("\nLargest 5 components:")
 
-        mesh = trimesh.load(model_path, force="mesh")
-
-        faces = len(mesh.faces)
-
-        print("Category:", category)
-        print("Triangle faces:", faces)
-
-        for scenario in ["overlap", "separate"]:
-
-            results = run_collision_experiment(
-                mesh,
-                scenario,
-                repetitions=20
-            )
-
-            for result in results:
-                result["model"] = model_path.stem
-                result["category"] = category
-                result["triangle_faces"] = faces
-
-            all_results.extend(results)
-
-            collisions = sum(
-                r["collision_detected"] for r in results
-            )
-
-            average_time = sum(
-                r["execution_time"] for r in results
-            ) / len(results)
-
-            print(
-                scenario,
-                "| collisions:", collisions,
-                "| average time:", average_time
-            )
-
-output = Path("results/bvh_all_models.csv")
-output.parent.mkdir(parents=True, exist_ok=True)
-
-with output.open("w", newline="") as file:
-    writer = csv.DictWriter(
-        file,
-        fieldnames=all_results[0].keys()
+for component in sorted(
+    components,
+    key=lambda c: len(c.faces),
+    reverse=True
+)[:5]:
+    print(
+        "Faces:", len(component.faces),
+        "| Watertight:", component.is_watertight
     )
-    writer.writeheader()
-    writer.writerows(all_results)
-
-print("\n---------------------------")
-print("BVH EXPERIMENT COMPLETE")
-print("Models tested:", len(all_results) // 40)
-print("Total measurements:", len(all_results))
-print("Saved to:", output)

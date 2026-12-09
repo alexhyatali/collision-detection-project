@@ -1,0 +1,16 @@
+model,category,baseline_rss_mb,peak_rss_mb,peak_increase_mb,faces,watertight
+low_poly_1.ply,low_poly,171.41015625,200.4765625,29.25390625,1280,True
+low_poly_2.ply,low_poly,171.38671875,187.88671875,16.75390625,1280,True
+low_poly_3.ply,low_poly,171.90625,188.25,16.51953125,1280,True
+low_poly_4.ply,low_poly,171.39453125,187.6796875,16.6171875,1280,True
+low_poly_5.ply,low_poly,171.25,188.0,17.02734375,1280,True
+medium_poly_1.ply,medium_poly,171.89453125,200.05078125,28.5859375,5120,True
+medium_poly_2.ply,medium_poly,172.25,189.78515625,17.65234375,5120,True
+medium_poly_3.ply,medium_poly,172.28125,189.83203125,17.8203125,5120,True
+medium_poly_4.ply,medium_poly,172.0703125,189.45703125,17.640625,5120,True
+medium_poly_5.ply,medium_poly,172.22265625,188.89453125,16.984375,5120,True
+high_poly_1.ply,high_poly,180.609375,198.40625,15.7421875,81920,True
+high_poly_2.ply,high_poly,180.12890625,199.9296875,17.890625,81920,True
+high_poly_3.ply,high_poly,180.37109375,200.05859375,17.640625,81920,True
+high_poly_4.ply,high_poly,180.39453125,200.1640625,17.890625,81920,True
+high_poly_5.ply,high_poly,180.73828125,200.359375,17.640625,81920,True

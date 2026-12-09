@@ -1,0 +1,4 @@
+scenario,expected_collision,actual_collision,correct,execution_time
+separated,False,False,True,5.149700155016035e-05
+overlapping,True,True,True,2.9274000553414226e-05
+touching,True,True,True,1.2587999663082883e-05

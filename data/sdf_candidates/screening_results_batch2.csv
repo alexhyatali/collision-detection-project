@@ -1,0 +1,11 @@
+uid,file,faces,valid_mesh,watertight,valid_volume,low_poly,medium_poly,high_poly,accepted
+026b36fa6cfe4800b65534a5a5d5bfa6,026b36fa6cfe4800b65534a5a5d5bfa6.glb,18499,True,False,False,False,True,False,False
+02af6a8de3a7493696361ee81650442c,02af6a8de3a7493696361ee81650442c.glb,145609,True,False,False,False,False,False,False
+02dd46d99a98426c84aa47d2e2150aeb,02dd46d99a98426c84aa47d2e2150aeb.glb,18567,True,False,False,False,True,False,False
+0333412b87ff4b858647ada6cb2a057f,0333412b87ff4b858647ada6cb2a057f.glb,609390,False,False,False,False,False,False,False
+0333443d2a93433aa99c8d7bf2f8c9db,0333443d2a93433aa99c8d7bf2f8c9db.glb,380,True,False,False,True,False,False,False
+034f2eceb09c40cd9d559268412a756e,034f2eceb09c40cd9d559268412a756e.glb,10860,True,True,True,False,True,False,True
+039c6026571943d6ac45c6816bcc7ff1,039c6026571943d6ac45c6816bcc7ff1.glb,15372,True,False,False,False,True,False,False
+03a25ce2e9124165a95891fe21a75142,03a25ce2e9124165a95891fe21a75142.glb,7506,False,False,False,False,True,False,False
+03a8e85c81ad4080ba60f9a0cba95bf7,03a8e85c81ad4080ba60f9a0cba95bf7.glb,0,False,False,False,False,False,False,False
+03e6f9553e6b4b59811cadbbc38b046a,03e6f9553e6b4b59811cadbbc38b046a.glb,60,True,False,False,False,False,False,False

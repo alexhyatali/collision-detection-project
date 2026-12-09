@@ -1,0 +1,4 @@
+scenario,expected_collision,actual_collision,correct
+separated,False,False,True
+overlapping,True,True,True
+touching,True,True,True

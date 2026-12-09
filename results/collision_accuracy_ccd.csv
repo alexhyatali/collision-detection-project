@@ -1,0 +1,4 @@
+scenario,expected_collision,actual_collision,correct,collision_time,execution_time
+miss,False,False,True,,6.38890001027903e-05
+pass_through,True,True,True,0.3,3.649800009952742e-05
+starts_touching,True,True,True,0.0,1.584000006005226e-05
