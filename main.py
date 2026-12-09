@@ -4,9 +4,9 @@ import trimesh
 import shutil
 from pathlib import Path
 
-uid = "ee9ce6c896664ab6a86a0c3f9d52f276"
+uid = "85716cca8e644c3a9b7c7772923f5b5f"
 
-print("Downloading Truck Mercedes...")
+print("Downloading Thomas...")
 
 objects = objaverse.load_objects(
     uids=[uid],
@@ -25,7 +25,7 @@ faces = len(mesh.faces)
 vertices = len(mesh.vertices)
 
 print("\nMODEL ANALYSIS")
-print("Name: Truck Mercedes")
+print("Name: Thomas")
 print("Vertices:", vertices)
 print("Triangle faces:", faces)
 
