@@ -4,9 +4,9 @@ import trimesh
 import shutil
 from pathlib import Path
 
-uid = "9382585b9e5c47999f83ed9658f82dcb"
+uid = "bdc8eb3e2a10409bafdfa85fca906204"
 
-print("Downloading Gee Bee...")
+print("Downloading KAMAZ...")
 
 objects = objaverse.load_objects(
     uids=[uid],
@@ -16,28 +16,25 @@ objects = objaverse.load_objects(
 model_path = objects.get(uid)
 
 if not model_path:
-    raise RuntimeError("Download failed.")
+    print("Download failed. Model not counted.")
+    raise SystemExit
 
-# Load and inspect the actual model
 mesh = trimesh.load(model_path, force="mesh")
 
 faces = len(mesh.faces)
 vertices = len(mesh.vertices)
 
 print("\nMODEL ANALYSIS")
-print("----------------")
-print("Model: Gee Bee")
+print("Name: KAMAZ")
 print("Vertices:", vertices)
 print("Triangle faces:", faces)
 
-if 5001 <= faces <= 25000:
-    print("Category: Medium-poly")
-    destination = Path("data/medium_poly") / f"{uid}.glb"
-else:
-    print("Outside our medium-poly range.")
-    raise ValueError("Unexpected face count.")
+if not 5001 <= faces <= 25000:
+    raise ValueError("Model is outside medium-poly range.")
 
+destination = Path("data/medium_poly") / f"{uid}.glb"
 destination.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(model_path, destination)
 
-print("\nSaved to:", destination)
+print("Category: Medium-poly")
+print("Saved to:", destination)
